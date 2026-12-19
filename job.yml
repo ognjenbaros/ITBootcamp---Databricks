@@ -1,0 +1,62 @@
+resources:
+  jobs:
+    market_plus_projekat:
+      name: market_plus_projekat
+      email_notifications:
+        on_failure:
+          - ognjenbaros@gmail.com
+      tasks:
+        - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/01_raw
+            source: WORKSPACE
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          disable_auto_optimization: false
+          environment_key: Default
+        - task_key: 02_refined_kupci
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/02_refined_kupci
+            source: WORKSPACE
+        - task_key: 02_refined_prodaja
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/02_refined_prodaja
+            source: WORKSPACE
+        - task_key: 02_refined_proizvodi
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/02_refined_proizvodi
+            source: WORKSPACE
+        - task_key: 03_model
+          depends_on:
+            - task_key: 02_refined_kupci
+            - task_key: 02_refined_prodaja
+            - task_key: 02_refined_proizvodi
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/03_model
+            source: WORKSPACE
+        - task_key: 04_odrzavanje
+          depends_on:
+            - task_key: 03_model
+          notebook_task:
+            notebook_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3
+              Databricks/04_odrzavanje
+            source: WORKSPACE
+      queue:
+        enabled: true
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/ognjenbaros@gmail.com/IT Bootcamp Gate 3 Databricks
